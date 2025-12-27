@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para vos, mi amor ❤️</title>
+    <style>
+        /* Importar fuentes románticas */
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400&display=swap');
+        
+        /* Reset y estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe8e8 50%, #fff5f0 100%);
+            color: #4a3838;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        
+        /* ============================================ */
+        /* ESTILOS DEL SOBRE (PANTALLA INICIAL) */
+        /* ============================================ */
+        
+        .envelope-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe8e8 50%, #fff5f0 100%);
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        
+        .envelope-container.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .envelope-wrapper:hover,
+        .envelope-wrapper:active {
+            transform: scale(1.05);
+        }
+        
+        /* Animación automática al cargar en móvil */
+        @keyframes envelopePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        
+        @media (max-width: 768px) {
+            .envelope-wrapper {
+                animation: envelopePulse 2s ease-in-out infinite;
+            }
+        }
+        
+        /* Sobre base */
+        .envelope {
+            width: 320px;
+            height: 220px;
+            position: relative;
+            background: linear-gradient(135deg, #f5e6e8 0%, #ffe8e8 100%);
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 15px 60px rgba(212, 112, 126, 0.4),
+                        0 5px 15px rgba(0, 0, 0, 0.1),
+                        inset 0 -2px 10px rgba(255, 255, 255, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Sello decorativo */
+        .envelope::before {
+            content: "♥";
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, #d4707e, #c45a6e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 3px 10px rgba(212, 112, 126, 0.4);
+            border: 3px dashed rgba(255, 255, 255, 0.6);
+            z-index: 2;
+        }
+        
+        /* Tapa del sobre */
+        .envelope-flap {
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 130px solid #e8d4d4;
+            position: absolute;
+            top: -130px;
+            left: 0;
+            transform-origin: top center;
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 3;
+            filter: drop-shadow(0 5px 15px rgba(212, 112, 126, 0.3));
+        }
+        
+        .envelope-flap::before {
+            content: "";
+            position: absolute;
+            top: -125px;
+            left: -160px;
+            width: 320px;
+            height: 130px;
+            background: linear-gradient(135deg, #f0d4d8 0%, #e8d4d4 100%);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            box-shadow: inset 0 -3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .envelope-wrapper:hover .envelope-flap,
+        .envelope-wrapper:active .envelope-flap,
+        .envelope-wrapper.touched .envelope-flap {
+            transform: rotateX(180deg);
+            border-top-color: #f0d4d8;
+        }
+        
+        /* Brillo en el sobre */
+        .envelope::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, transparent 50%);
+            border-radius: 0 0 15px 15px;
+            pointer-events: none;
+        }
+        
+        /* Carta dentro del sobre */
+        .letter {
+            width: 280px;
+            height: 190px;
+            background: linear-gradient(to bottom, #ffffff 0%, #fffbf8 100%);
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            border-radius: 8px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15),
+                        inset 0 1px 3px rgba(255, 255, 255, 0.8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 2;
+            border: 1px solid rgba(212, 112, 126, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .envelope-wrapper:hover .letter {
+            transform: translateY(-15px);
+        }
+        
+        .envelope-wrapper:active .letter,
+        .envelope-wrapper.touched .letter {
+            transform: translateY(-15px);
+        }
+        
+        .letter-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 3px 8px rgba(212, 112, 126, 0.3));
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.15); }
+            50% { transform: scale(1); }
+        }
+        
+        .letter-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: #d4707e;
+            font-style: italic;
+            text-align: center;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .letter-from {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: #9b6b6b;
+            font-style: italic;
+            text-align: center;
+        }
+        
+        /* Mensaje debajo del sobre */
+        .envelope-message {
+            margin-top: 50px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: #9b6b6b;
+            font-style: italic;
+            text-align: center;
+            animation: pulse-text 2s ease-in-out infinite;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+        }
+        
+        @keyframes pulse-text {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.03); }
+        }
+        
+        /* Partículas de corazones flotantes alrededor del sobre */
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0;
+            animation: floatUp 6s ease-in-out infinite;
+        }
+        
+        .floating-heart:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .floating-heart:nth-child(2) {
+            left: 30%;
+            animation-delay: 2s;
+        }
+        
+        .floating-heart:nth-child(3) {
+            left: 50%;
+            animation-delay: 4s;
+        }
+        
+        .floating-heart:nth-child(4) {
+            left: 70%;
+            animation-delay: 1s;
+        }
+        
+        .floating-heart:nth-child(5) {
+            left: 90%;
+            animation-delay: 3s;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                bottom: 0;
+                opacity: 0;
+                transform: translateY(0) rotate(0deg);
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                bottom: 100%;
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+        
+        /* ============================================ */
+        /* ESTILOS DE LA CARTA (CONTENIDO PRINCIPAL) */
+        /* ============================================ */
+        
+        .letter-content {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1s ease 0.5s, visibility 0s 1.5s;
+        }
+        
+        .letter-content.visible {
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 1s ease 0.5s, visibility 0s 0s;
+        }
+        
+        /* Animación de entrada suave */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Animación de corazones flotantes */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+                opacity: 1;
+            }
+        }
+        
+        /* Contenedor principal */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        /* Header romántico */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+        }
+        
+        header::before {
+            content: "💕";
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 600;
+            color: #d4707e;
+            margin-bottom: 10px;
+            font-style: italic;
+            text-shadow: 2px 2px 4px rgba(212, 112, 126, 0.1);
+        }
+        
+        .subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: #9b6b6b;
+            font-style: italic;
+            margin-top: 10px;
+        }
+        
+        /* Separadores decorativos */
+        .divider {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4707e, transparent);
+            margin: 40px auto;
+            position: relative;
+        }
+        
+        .divider::after {
+            content: "♥";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: #ffeef8;
+            padding: 0 10px;
+            color: #d4707e;
+            font-size: 1.2rem;
+        }
+        
+        /* Tarjetas de texto */
+        .text-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            margin: 30px 0;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(212, 112, 126, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            animation: fadeIn 1s ease-out;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .text-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(212, 112, 126, 0.15);
+        }
+        
+        .text-card p {
+            font-size: 1.1rem;
+            text-align: justify;
+            color: #5a4545;
+            line-height: 2;
+        }
+        
+        .text-card.highlight {
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.3), rgba(255, 218, 224, 0.3));
+            border: 2px solid rgba(212, 112, 126, 0.3);
+        }
+        
+        /* Galería de fotos estilo polaroid */
+        .gallery {
+            margin: 60px 0;
+        }
+        
+        .gallery h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            color: #d4707e;
+            margin-bottom: 50px;
+            font-style: italic;
+        }
+        
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+        
+        .polaroid {
+            background: white;
+            padding: 15px;
+            padding-bottom: 60px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            border-radius: 3px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        /* Rotaciones aleatorias para cada polaroid */
+        .polaroid:nth-child(1) { transform: rotate(2deg); }
+        .polaroid:nth-child(2) { transform: rotate(-3deg); }
+        .polaroid:nth-child(3) { transform: rotate(1deg); }
+        .polaroid:nth-child(4) { transform: rotate(-2deg); }
+        .polaroid:nth-child(5) { transform: rotate(3deg); }
+        .polaroid:nth-child(6) { transform: rotate(-1deg); }
+        .polaroid:nth-child(7) { transform: rotate(2deg); }
+        .polaroid:nth-child(8) { transform: rotate(-2deg); }
+        .polaroid:nth-child(9) { transform: rotate(1deg); }
+        .polaroid:nth-child(10) { transform: rotate(-3deg); }
+        
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.05) translateY(-10px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+            z-index: 10;
+        }
+        
+        .polaroid img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            border-radius: 2px;
+        }
+        
+        .polaroid::after {
+            content: "♥";
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #d4707e;
+            font-size: 1.5rem;
+        }
+        
+        /* Sección final especial */
+        .final-message {
+            background: linear-gradient(135deg, #d4707e, #e89aaa);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 30px;
+            text-align: center;
+            margin: 60px 0 40px;
+            box-shadow: 0 12px 40px rgba(212, 112, 126, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .final-message::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .final-message p {
+            font-size: 1.3rem;
+            line-height: 2.2;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Footer romántico */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: #9b6b6b;
+            font-style: italic;
+        }
+        
+        footer::before {
+            content: "❤️ · 💕 · ❤️";
+            display: block;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        /* Responsive para móviles */
+        @media (max-width: 768px) {
+            .envelope-container {
+                padding: 20px;
+            }
+            
+            .envelope {
+                width: 300px;
+                height: 200px;
+            }
+            
+            .envelope::before {
+                width: 45px;
+                height: 45px;
+                font-size: 1.6rem;
+                top: 18px;
+                right: 22px;
+            }
+            
+            .envelope-flap {
+                border-left: 150px solid transparent;
+                border-right: 150px solid transparent;
+                border-top: 120px solid #e8d4d4;
+                top: -120px;
+            }
+            
+            .envelope-flap::before {
+                top: -115px;
+                left: -150px;
+                width: 300px;
+                height: 120px;
+            }
+            
+            .letter {
+                width: 260px;
+                height: 170px;
+                top: 15px;
+                left: 20px;
+                padding: 15px;
+            }
+            
+            .letter-icon {
+                font-size: 3.5rem;
+                margin-bottom: 12px;
+            }
+            
+            .letter-text {
+                font-size: 1.6rem;
+                margin-bottom: 6px;
+            }
+            
+            .letter-from {
+                font-size: 1rem;
+            }
+            
+            .envelope-message {
+                font-size: 1.3rem;
+                margin-top: 45px;
+                padding: 0 20px;
+            }
+            
+            .floating-heart {
+                font-size: 1.3rem;
+            }
+            
+            h1 {
+                font-size: 2.8rem;
+                padding: 0 15px;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+                padding: 0 20px;
+            }
+            
+            header {
+                padding: 50px 15px 30px;
+            }
+            
+            header::before {
+                font-size: 2.5rem;
+            }
+            
+            .text-card {
+                padding: 30px 20px;
+                margin: 25px 10px;
+            }
+            
+            .text-card p {
+                font-size: 1.05rem;
+                line-height: 1.9;
+                text-align: left;
+            }
+            
+            .divider {
+                margin: 35px auto;
+            }
+            
+            .gallery h2 {
+                font-size: 2.2rem;
+                padding: 0 15px;
+            }
+            
+            .photo-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 25px;
+                padding: 15px;
+            }
+            
+            .polaroid img {
+                height: 300px;
+            }
+            
+            .final-message {
+                padding: 45px 30px;
+                margin: 50px 10px 30px;
+            }
+            
+            .final-message p {
+                font-size: 1.15rem;
+                line-height: 2;
+            }
+            
+            footer {
+                font-size: 1.15rem;
+                padding: 35px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .envelope-container {
+                padding: 15px;
+            }
+            
+            .envelope {
+                width: 280px;
+                height: 190px;
+            }
+            
+            .envelope-flap {
+                border-left: 140px solid transparent;
+                border-right: 140px solid transparent;
+                border-top: 115px solid #e8d4d4;
+                top: -115px;
+            }
+            
+            .envelope-flap::before {
+                top: -110px;
+                left: -140px;
+                width: 280px;
+                height: 115px;
+            }
+            
+            .letter {
+                width: 240px;
+                height: 160px;
+            }
+            
+            .letter-icon {
+                font-size: 3rem;
+            }
+            
+            .letter-text {
+                font-size: 1.4rem;
+            }
+            
+            .letter-from {
+                font-size: 0.95rem;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .text-card p {
+                font-size: 1rem;
+            }
+            
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Pantalla inicial con el sobre -->
+    <div class="envelope-container" id="envelopeContainer">
+        <!-- Corazones flotantes de fondo -->
+        <div class="floating-hearts">
+            <div class="floating-heart">💕</div>
+            <div class="floating-heart">💗</div>
+            <div class="floating-heart">💖</div>
+            <div class="floating-heart">💝</div>
+            <div class="floating-heart">💕</div>
+        </div>
+        
+        <div class="envelope-wrapper" onclick="openLetter()">
+            <div class="envelope">
+                <div class="envelope-flap"></div>
+                <div class="letter">
+                    <div class="letter-icon">💌</div>
+                    <div class="letter-text">Para vos</div>
+                    <div class="letter-from">De: Rubén Resquín</div>
+                </div>
+            </div>
+        </div>
+        <div class="envelope-message">Hacé clic para abrir tu carta ♥</div>
+    </div>
+
+    <!-- Contenido de la carta (oculto al inicio) -->
+    <div class="letter-content" id="letterContent">
+        <div class="container">
+            <!-- Header -->
+            <header>
+                <h1>Para vos, mi amor</h1>
+                <p class="subtitle">Porque las palabras nunca alcanzan, pero igual lo intento</p>
+            </header>
+
+            <!-- Primer texto: Introducción -->
+            <div class="text-card highlight">
+                <p>Te amo sin prisa, sin exigirnos eternidad, pero construyendo un mañana cada vez que nos elegimos hoy. No quiero un amor perfecto; quiero uno real, uno que se abrace en días buenos y se sostenga en los duros. Quiero seguir descubriéndote, seguir sorprendiéndome, seguir aprendiendo a amarte aunque ya te ame. Y en este ritmo humano, donde el corazón late y también se cansa, tú eres la razón por la que sigo creyendo que todo esfuerzo compartido se convierte en hogar.</p>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Segundo texto: Pasión y cercanía -->
+            <div class="text-card">
+                <p>Y cuando te veo, y cuando estás a centímetros de mis labios, y cuando sujetas mi mano, parece que el tiempo se detiene. Cuando sonríes, no sé por qué, pero se desordenan mis latidos, mi piel, todo; y entonces me dan ganas de ti, de verte, de abrazarte y de una vida contigo.</p>
+            </div>
+
+            <!-- Galería de fotos -->
+            <section class="gallery">
+                <h2>Nuestros momentos</h2>
+                <div class="photo-grid">
+                    <div class="polaroid">
+                        <img src="img1.jpg" alt="Momento especial 1">
+                    </div>
+                    <div class="polaroid">
+                        <img src="img2.jpg" alt="Momento especial 2">
+                    </div>
+                    <div class="polaroid">
+                        <img src="img3.jpg" alt="Momento especial 3">
+                    </div>
+                    <div class="polaroid">
+                        <img src="img4.jpg" alt="Momento especial 4">
+                    </div>
+                    <div class="polaroid">
+                        <img src="img5.jpg" alt="Momento especial 5">
+                    </div>
+                    <div class="polaroid">
+                        <img src="img6.jpg" alt="Momento especial 6">
+                    </div>
+                    <div class="polaroid">
+                        <img src="img7.jpg" alt="Momento especial 7">
+                    </div>
+                    <div class="polaroid">
+                        <img src="img8.jpg" alt="Momento especial 8">
+                    </div>
+                    <div class="polaroid">
+                        <img src="img9.jpg" alt="Momento especial 9">
+                    </div>
+                    <div class="polaroid">
+                        <img src="img10.jpg" alt="Momento especial 10">
+                    </div>
+                </div>
+            </section>
+
+            <div class="divider"></div>
+
+            <!-- Tercer texto: Calma y amor cotidiano -->
+            <div class="text-card">
+                <p>Hay días en los que no sé cómo explicar lo que siento, pero basta con mirarte para entenderlo todo. Tu presencia calma, tu voz ordena, tu amor sostiene. Y sin darme cuenta, mi mundo empezó a girar alrededor de nosotros.</p>
+            </div>
+
+            <!-- Mensaje final -->
+            <div class="final-message">
+                <p>Si alguna vez dudás, acordate de esto: te amo con lo que soy hoy y con lo que voy a ser mañana. Te amo sin medidas, como me amás vos. Y si el amor es un camino, quiero caminarlo entero con tu mano entre las mías.</p>
+            </div>
+
+            <!-- Footer -->
+            <footer>
+                Con todo mi amor, hoy y siempre<br>
+                San Valentín 2026
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Función para abrir la carta
+        function openLetter() {
+            const envelopeContainer = document.getElementById('envelopeContainer');
+            const letterContent = document.getElementById('letterContent');
+            const envelopeWrapper = document.querySelector('.envelope-wrapper');
+            
+            // Añadir clase touched para móviles
+            envelopeWrapper.classList.add('touched');
+            
+            // Ocultar el sobre con animación
+            setTimeout(() => {
+                envelopeContainer.classList.add('hidden');
+            }, 800);
+            
+            // Mostrar el contenido de la carta después de un pequeño delay
+            setTimeout(() => {
+                letterContent.classList.add('visible');
+                // Scroll al inicio suave
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 1300);
+        }
+        
+        // Detectar dispositivo móvil y optimizar
+        if ('ontouchstart' in window) {
+            document.body.style.WebkitTouchCallout = 'none';
+            document.body.style.WebkitUserSelect = 'none';
+        }
+    </script>
+</body>
+</html>
